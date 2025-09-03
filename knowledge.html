@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Hub - Expand Your Mind Through Learning</title>
+    <meta name="description" content="Comprehensive educational resource covering Science, Technology, History, and Arts with in-depth articles and learning materials.">
+    <meta name="keywords" content="education, science, technology, history, arts, learning, knowledge, physics, biology, programming, AI, renaissance, world wars">
+    <meta name="author" content="Knowledge Hub">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-1595393755408590/8037286317" crossorigin="anonymous"></script>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .auth-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .login-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .signup-btn {
+            background: var(--accent);
+            color: white;
+            border: 1px solid var(--accent);
+        }
+        
+        .signup-btn:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+            padding: 2rem 0;
+            flex: 1;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        .breadcrumb {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .topic-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .article-img {
+            height: 200px;
+            background-color: #ddd;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .article-content {
+            padding: 1.5rem;
+        }
+        
+        .article-content h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .article-meta {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .article-meta i {
+            margin-right: 5px;
+        }
+        
+        /* Detailed Article */
+        .detailed-article {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .detailed-article h2 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .detailed-article .article-meta {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detailed-article p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .detailed-article h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .detailed-article ul, .detailed-article ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .detailed-article li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-options a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Ad Container */
+        .ad-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+        }
+        
+        .ad-label {
+            display: block;
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .ad-placeholder {
+            background: #f9f9f9;
+            padding: 2rem;
+            border: 1px dashed #ddd;
+            border-radius: 4px;
+            margin: 0 auto;
+            max-width: 728px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: #c0392b;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 5px;
+                margin-bottom: 1rem;
+            }
+            
+            .newsletter-form button {
+                border-radius: 5px;
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i> Knowledge Hub
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="science"><i class="fas fa-flask"></i> Science</a></li>
+                    <li><a href="#" class="nav-link" data-page="technology"><i class="fas fa-laptop-code"></i> Technology</a></li>
+                    <li><a href="#" class="nav-link" data-page="history"><i class="fas fa-landmark"></i> History</a></li>
+                    <li><a href="#" class="nav-link" data-page="arts"><i class="fas fa-paint-brush"></i> Arts</a></li>
+                    <li>
+                        <div class="auth-buttons">
+                            <button class="auth-btn login-btn" id="loginButton"><i class="fas fa-sign-in-alt"></i> Login</button>
+                            <button class="auth-btn signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Your Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem;">
+                Don't have an account? <a href="#" style="color: var(--primary);">Sign up here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Expand Your Knowledge</h1>
+            <p>Discover insights across science, technology, history, arts and more. Your journey to lifelong learning starts here.</p>
+            <a href="#" class="btn start-learning-btn">Start Learning Now</a>
+        </div>
+    </section>
+
+    <section class="page-content active" id="home-content">
+        <div class="container">
+            <h2 class="section-title">Welcome to Knowledge Hub</h2>
+            <p>Knowledge Hub is your comprehensive educational resource designed to satisfy your curiosity and expand your understanding of the world. Explore our curated content across four main domains of knowledge.</p>
+            
+            <div class="categories" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                <div class="category-card" style="background: white; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Science</h3>
+                    <p>Explore the natural world through physics, chemistry, biology, and astronomy.</p>
+                    <a href="#" class="btn nav-link" data-page="science" style="margin-top: 1rem;">Explore Science</a>
+                </div>
+                
+                <div class="category-card" style="background: white; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Technology</h3>
+                    <p>Learn about computing, AI, robotics, and the latest technological advancements.</p>
+                    <a href="#" class="btn nav-link" data-page="technology" style="margin-top: 1rem;">Explore Technology</a>
+                </div>
+                
+                <div class="category-card" style="background: white; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>History</h3>
+                    <p>Journey through time and explore ancient civilizations, world wars, and cultural evolution.</p>
+                    <a href="#" class="btn nav-link" data-page="history" style="margin-top: 1rem;">Explore History</a>
+                </div>
+                
+                <div class="category-card" style="background: white; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Arts</h3>
+                    <p>Discover visual arts, literature, music, philosophy, and cultural expressions.</p>
+                    <a href="#" class="btn nav-link" data-page="arts" style="margin-top: 1rem;">Explore Arts</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 3rem 0;">
+                <h2>Why Learn With Us?</h2>
+                <p style="max-width: 800px; margin: 1rem auto;">Our content is created by subject matter experts, regularly updated, and organized for optimal learning. We make complex topics accessible and engaging for everyone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Science Page -->
+    <section class="page-content" id="science-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Home</a> > Science
+            </div>
+            
+            <div class="topic-header">
+                <h1><i class="fas fa-flask"></i> Science</h1>
+                <p>Exploring the natural world and its phenomena through observation, experimentation, and theoretical explanation.</p>
+            </div>
+            
+            <div class="detailed-article">
+                <h2>Introduction to Modern Science</h2>
+                <div class="article-meta">
+                    <i class="far fa-calendar"></i> Published: June 20, 2023 | 
+                    <i class="fas fa-user"></i> Author: Dr. Emily Roberts
+                </div>
+                <p>Science (from Latin scientia, meaning "knowledge") is a systematic enterprise that builds and organizes knowledge in the form of testable explanations and predictions about the universe.</p>
+                
+                <p>Modern science is typically divided into three major branches that consist of the natural sciences (e.g., biology, chemistry, and physics), which study nature in the broadest sense; the social sciences (e.g., economics, psychology, and sociology), which study individuals and societies; and the formal sciences (e.g., logic, mathematics, and theoretical computer science), which study abstract concepts.</p>
+                
+                <h3>The Scientific Method</h3>
+                <p>The scientific method is an empirical method of acquiring knowledge that has characterized the development of science since at least the 17th century. It involves careful observation, applying rigorous skepticism about what is observed, given that cognitive assumptions can distort how one interprets the observation.</p>
+                
+                <p>The scientific method generally follows this process:</p>
+                <ol>
+                    <li>Ask a question about something observed</li>
+                    <li>Do background research</li>
+                    <li>Construct a hypothesis</li>
+                    <li>Test the hypothesis by conducting an experiment</li>
+                    <li>Analyze the data and draw conclusions</li>
+                    <li>Communicate the results</li>
+                </ol>
+                
+                <h3>Key Scientific Disciplines</h3>
+                <ul>
+                    <li><strong>Physics</strong>: The study of matter, energy, and the fundamental forces of nature.</li>
+                    <li><strong>Chemistry</strong>: The study of substances and the changes they undergo.</li>
+                    <li><strong>Biology</strong>: The study of living organisms and their interactions with each other and the environment.</li>
+                    <li><strong>Astronomy</strong>: The study of celestial objects and phenomena beyond Earth's atmosphere.</li>
+                    <li><strong>Earth Science</strong>: The study of Earth's physical structure and substance.</li>
+                </ul>
+                
+                <h3>Notable Scientific Discoveries</h3>
+                <p>Throughout history, scientific discoveries have revolutionized our understanding of the universe:</p>
+                <ul>
+                    <li><strong>Heliocentrism</strong> (1543) - Copernicus proposed that Earth revolves around the Sun</li>
+                    <li><strong>Newton's Laws of Motion</strong> (1687) - Foundation of classical mechanics</li>
+                    <li><strong>Theory of Evolution</strong> (1859) - Darwin's explanation for biodiversity</li>
+                    <li><strong>General Relativity</strong> (1915) - Einstein's theory of gravity</li>
+                    <li><strong>Structure of DNA</strong> (1953) - Watson and Crick discovered the double helix</li>
+                    <li><strong>Standard Model</strong> (1970s) - Theoretical framework for particle physics</li>
+                </ul>
+            </div>
+            
+            <h2 style="margin: 2rem 0;">Featured Science Articles</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Quantum Mechanics Explained</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 15, 2023
+                        </div>
+                        <p>Understanding the fundamental principles of quantum theory and its applications in modern technology.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1554475901-4538ddfbccc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Human Genome Project</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 10, 2023
+                        </div>
+                        <p>How mapping the human genome has revolutionized medicine and our understanding of genetics.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Climate Change Science</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 5, 2023
+                        </div>
+                        <p>Examining the evidence for climate change and the scientific consensus on its causes and effects.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Page -->
+    <section class="page-content" id="technology-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Home</a> > Technology
+            </div>
+            
+            <div class="topic-header">
+                <h1><i class="fas fa-laptop-code"></i> Technology</h1>
+                <p>The application of scientific knowledge for practical purposes, especially in industry and our daily lives.</p>
+            </div>
+            
+            <div class="detailed-article">
+                <h2>The Digital Revolution</h2>
+                <div class="article-meta">
+                    <i class="far fa-calendar"></i> Published: June 18, 2023 | 
+                    <i class="fas fa-user"></i> Author: Michael Chen
+                </div>
+                <p>Technology ("science of craft", from Greek τέχνη, techne, "art, skill, cunning of hand"; and -λογία, -logia) is the sum of techniques, skills, methods, and processes used in the production of goods or services or in the accomplishment of objectives, such as scientific investigation.</p>
+                
+                <p>The Digital Revolution (also known as the Third Industrial Revolution) is the shift from mechanical and analogue electronic technology to digital electronics which began in the latter half of the 20th century, with the adoption and proliferation of digital computers and digital record-keeping, that continues to the present day.</p>
+                
+                <h3>Key Technological Advances</h3>
+                <ul>
+                    <li><strong>Artificial Intelligence</strong>: Machines that can learn, reason, and perform tasks normally requiring human intelligence.</li>
+                    <li><strong>Blockchain</strong>: A distributed ledger technology that enables secure, transparent transactions.</li>
+                    <li><strong>Internet of Things (IoT)</strong>: The network of physical objects embedded with sensors and software.</li>
+                    <li><strong>Quantum Computing</strong>: Harnessing quantum mechanics to process information in fundamentally new ways.</li>
+                    <li><strong>Biotechnology</strong>: Using living systems and organisms to develop or make products.</li>
+                </ul>
+                
+                <h3>Impact of Technology on Society</h3>
+                <p>Technology has profoundly shaped human civilization and continues to transform how we live, work, and interact:</p>
+                
+                <p><strong>Communication</strong>: The internet and mobile technology have revolutionized how we connect with one another, enabling instant communication across the globe.</p>
+                
+                <p><strong>Healthcare</strong>: Medical technology has dramatically improved diagnosis, treatment, and prevention of diseases, leading to longer life expectancy.</p>
+                
+                <p><strong>Education</strong>: Digital learning platforms and online resources have made education more accessible than ever before.</p>
+                
+                <p><strong>Work</strong>: Automation and digital tools have transformed industries, creating new job opportunities while rendering some obsolete.</p>
+                
+                <h3>Emerging Technologies to Watch</h3>
+                <ul>
+                    <li><strong>Augmented Reality (AR) and Virtual Reality (VR)</strong> - Immersive digital experiences</li>
+                    <li><strong>5G and beyond</strong> - Next-generation wireless technology</li>
+                    <li><strong>Autonomous vehicles</strong> - Self-driving cars and drones</li>
+                    <li><strong>Advanced robotics</strong> - Machines with enhanced capabilities</li>
+                    <li><strong>Neurotechnology</strong> - Brain-computer interfaces</li>
+                    <li><strong>Green technology</strong> - Sustainable solutions for environmental challenges</li>
+                </ul>
+            </div>
+            
+            <h2 style="margin: 2rem 0;">Featured Technology Articles</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>AI and Machine Learning</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 14, 2023
+                        </div>
+                        <p>How artificial intelligence is transforming industries and creating new possibilities.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Cybersecurity Essentials</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 8, 2023
+                        </div>
+                        <p>Understanding the threats in our digital world and how to protect against them.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Future of Robotics</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 2, 2023
+                        </div>
+                        <p>How robots are becoming increasingly sophisticated and integrated into our daily lives.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Page -->
+    <section class="page-content" id="history-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Home</a> > History
+            </div>
+            
+            <div class="topic-header">
+                <h1><i class="fas fa-landmark"></i> History</h1>
+                <p>Understanding our past to make sense of the present and shape the future.</p>
+            </div>
+            
+            <div class="detailed-article">
+                <h2>The Importance of Historical Study</h2>
+                <div class="article-meta">
+                    <i class="far fa-calendar"></i> Published: June 16, 2023 | 
+                    <i class="fas fa-user"></i> Author: Prof. James Wilson
+                </div>
+                <p>History (from Greek ἱστορία, historia, meaning "inquiry; knowledge acquired by investigation") is the study and the documentation of the past. Events before the invention of writing systems are considered prehistory.</p>
+                
+                <p>History is an umbrella term comprising past events as well as the memory, discovery, collection, organization, presentation, and interpretation of these events. Historians seek knowledge of the past using historical sources such as written documents, oral accounts, art and material artifacts, and ecological markers.</p>
+                
+                <h3>Major Historical Periods</h3>
+                <ul>
+                    <li><strong>Ancient History</strong>: From the beginning of recorded history to the Early Middle Ages.</li>
+                    <li><strong>Middle Ages</strong>: From the 5th to the late 15th centuries.</li>
+                    <li><strong>Early Modern Period</strong>: From the late 15th century to the late 18th century.</li>
+                    <li><strong>Modern History</strong>: From the late 18th century to the present.</li>
+                    <li><strong>Contemporary History</strong>: From approximately 1945 to the present day.</li>
+                </ul>
+                
+                <h3>Methods of Historical Study</h3>
+                <p>Historians use various methodologies to study and interpret the past:</p>
+                
+                <p><strong>Source Criticism</strong>: Evaluating the reliability and authenticity of historical sources.</p>
+                
+                <p><strong>Historiography</strong>: The study of how history has been written and interpreted over time.</p>
+                
+                <p><strong>Comparative History</strong>: Examining different societies and cultures to identify patterns and differences.</p>
+                
+                <p><strong>Oral History</strong>: Collecting and studying historical information through interviews with people who have personal knowledge of past events.</p>
+                
+                <h3>Key Themes in World History</h3>
+                <ul>
+                    <li><strong>Migration and settlement patterns</strong> of human populations</li>
+                    <li><strong>Development of agriculture</strong> and its impact on society</li>
+                    <li><strong>Rise and fall of empires</strong> and civilizations</li>
+                    <li><strong>Technological innovations</strong> and their societal impacts</li>
+                    <li><strong>Cultural exchanges</strong> and cross-cultural influences</li>
+                    <li><strong>Evolution of political systems</strong> and forms of governance</li>
+                    <li><strong>Economic systems</strong> and trade networks</li>
+                    <li><strong>Social structures</strong> and class systems</li>
+                    <li><strong>Religious movements</strong> and philosophical developments</li>
+                    <li><strong>Environmental factors</strong> in historical development</li>
+                </ul>
+            </div>
+            
+            <h2 style="margin: 2rem 0;">Featured History Articles</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1580548259840-53d4c6f7ba94?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Ancient Egyptian Civilization</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 12, 2023
+                        </div>
+                        <p>Exploring the achievements, culture, and legacy of one of history's most fascinating civilizations.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1589656966895-2f33e7653819?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>World War II: A Comprehensive Overview</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 7, 2023
+                        </div>
+                        <p>The causes, major events, and consequences of the deadliest conflict in human history.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>The Renaissance Era</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 1, 2023
+                        </div>
+                        <p>How cultural rebirth in Europe transformed art, science, and thought forever.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arts Page -->
+    <section class="page-content" id="arts-content">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Home</a> > Arts
+            </div>
+            
+            <div class="topic-header">
+                <h1><i class="fas fa-paint-brush"></i> Arts</h1>
+                <p>Exploring human creativity and expression across cultures and throughout history.</p>
+            </div>
+            
+            <div class="detailed-article">
+                <h2>The World of Arts</h2>
+                <div class="article-meta">
+                    <i class="far fa-calendar"></i> Published: June 14, 2023 | 
+                    <i class="fas fa-user"></i> Author: Sophia Martinez
+                </div>
+                <p>The arts are a vast subdivision of culture, composed of many creative endeavors and disciplines. The arts encompasses visual arts, literary arts and the performing arts – including music, drama, dance and film, among others.</p>
+                
+                <p>Art refers to the theory and physical expression of creativity found in human societies and cultures. Its major constituents include the visual arts (including architecture, ceramics, drawing, filmmaking, painting, photography, and sculpting), the literary arts (including fiction, drama, poetry, and prose), and the performing arts (including dance, music, and theatre).</p>
+                
+                <h3>Major Art Forms</h3>
+                <ul>
+                    <li><strong>Visual Arts</strong>: Drawing, painting, sculpture, printmaking, photography.</li>
+                    <li><strong>Literary Arts</strong>: Poetry, novels, short stories, epics.</li>
+                    <li><strong>Performing Arts</strong>: Theatre, dance, music, opera.</li>
+                    <li><strong>Applied Arts</strong>: Architecture, industrial design, graphic design, fashion design.</li>
+                    <li><strong>Digital Arts</strong>: Computer graphics, virtual art, digital photography.</li>
+                </ul>
+                
+                <h3>Functions and Purposes of Art</h3>
+                <p>Throughout human history, art has served various functions:</p>
+                
+                <p><strong>Ritualistic and symbolic</strong>: Art has been used in rituals, ceremonies, and as a means to connect with the divine or spiritual realm.</p>
+                
+                <p><strong>Communication</strong>: Art serves as a means of communication, expressing ideas, emotions, and experiences that may be difficult to convey through words alone.</p>
+                
+                <p><strong>Entertainment</strong>: Art provides enjoyment, amusement, and emotional stimulation.</p>
+                
+                <p><strong>Political and social commentary</strong>: Artists often use their work to critique society, challenge norms, and promote social change.</p>
+                
+                <p><strong>Psychological and healing</strong>: The process of creating and experiencing art can be therapeutic and contribute to well-being.</p>
+                
+                <h3>Major Art Movements</h3>
+                <ul>
+                    <li><strong>Renaissance</strong> (14th-17th centuries): Revival of classical ideals, focus on humanism and naturalism</li>
+                    <li><strong>Baroque</strong> (17th century): Dramatic, detailed, and grandiose art often with religious themes</li>
+                    <li><strong>Romanticism</strong> (late 18th-19th centuries): Emphasis on emotion, individualism, and nature</li>
+                    <li><strong>Impressionism</strong> (19th century): Focus on light, movement, and immediate impressions</li>
+                    <li><strong>Cubism</strong> (early 20th century): Abstract representation using geometric shapes</li>
+                    <li><strong>Surrealism</strong> (1920s onward): Exploration of the unconscious mind and dream imagery</li>
+                    <li><strong>Abstract Expressionism</strong> (1940s-1950s): Non-representational art emphasizing spontaneous creation</li>
+                    <li><strong>Pop Art</strong> (1950s-1960s): Incorporation of popular culture and mass media imagery</li>
+                    <li><strong>Contemporary Art</strong> (late 20th century-present): Diverse practices reflecting current cultural context</li>
+                </ul>
+            </div>
+            
+            <h2 style="margin: 2rem 0;">Featured Arts Articles</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Renaissance Art Techniques</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 11, 2023
+                        </div>
+                        <p>Examining the innovative methods and materials used by Renaissance artists.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>Modernism in Literature</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> June 6, 2023
+                        </div>
+                        <p>How 20th century writers broke with tradition to create new forms of expression.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="article-content">
+                        <h3>World Music Traditions</h3>
+                        <div class="article-meta">
+                            <i class="far fa-calendar"></i> May 30, 2023
+                        </div>
+                        <p>Exploring diverse musical traditions from around the globe and their cultural significance.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google AdSense Ad Unit -->
+    <div class="container">
+        <div class="ad-container">
+            <span class="ad-label">Advertisement</span>
+            <!-- Replace the following div with your Google AdSense code -->
+            <!-- Example: <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_ADSENSE_ID" data-ad-slot="YOUR_AD_SLOT" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+            <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+     data-ad-slot="YOUR_AD_SLOT"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter to receive weekly updates on new articles, featured topics, and learning resources.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Knowledge Hub</h3>
+                    <p>Our mission is to make quality education and knowledge accessible to everyone, everywhere through well-structured, reliable content.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="science">Science</a></li>
+                        <li><a href="#" class="nav-link" data-page="technology">Technology</a></li>
+                        <li><a href="#" class="nav-link" data-page="history">History</a></li>
+                        <li><a href="#" class="nav-link" data-page="arts">Arts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Learning Paths</a></li>
+                        <li><a href="#">Study Guides</a></li>
+                        <li><a href="#">Expert Interviews</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Educational Tools</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Knowledge Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Add click event to each link
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target page from data attribute
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all page contents
+                    document.querySelectorAll('.page-content').forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show the target page
+                    document.getElementById(`${targetPage}-content`).classList.add('active');
+                    
+                    // Update active class in navigation
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Login modal functionality
+            const loginButton = document.getElementById('loginButton');
+            const loginModal = document.getElementById('loginModal');
+            const closeModal = document.querySelector('.close-modal');
+            const loginForm = document.getElementById('loginForm');
+            
+            loginButton.addEventListener('click', function() {
+                loginModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', function() {
+                loginModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+            });
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple validation
+                if (email && password) {
+                    alert('Login successful! Welcome back to Knowledge Hub.');
+                    loginModal.style.display = 'none';
+                    loginForm.reset();
+                } else {
+                    alert('Please enter both email and password.');
+                }
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    alert(`Thank you for subscribing with: ${email}. You'll start receiving our updates soon!`);
+                    this.reset();
+                });
+            }
+            
+            // Start learning button
+            const startLearningBtn = document.querySelector('.start-learning-btn');
+            if (startLearningBtn) {
+                startLearningBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector('[data-page="science"]').click();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
